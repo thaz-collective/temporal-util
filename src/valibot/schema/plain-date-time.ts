@@ -1,5 +1,5 @@
 import type { BaseIssue, ErrorMessage, BaseSchema } from 'valibot';
-import { _getStandardProps, _addIssue } from 'valibot';
+import { _standardSchema, _addIssue } from 'valibot';
 
 /**
  * Issue raised when the input is not a {@link Temporal.PlainDateTime} instance.
@@ -47,16 +47,13 @@ export function plainDateTime<const TMessage extends ErrorMessage<PlainDateTimeI
 export function plainDateTime(
   message?: ErrorMessage<PlainDateTimeIssue>,
 ): PlainDateTimeSchema<ErrorMessage<PlainDateTimeIssue> | undefined> {
-  return {
+  return _standardSchema({
     kind: 'schema',
     type: 'plain_date_time',
     reference: plainDateTime,
     expects: 'Temporal.PlainDateTime',
     async: false,
     message,
-    get '~standard'() {
-      return _getStandardProps(this);
-    },
     '~run'(dataset, config) {
       if (dataset.value instanceof Temporal.PlainDateTime) {
         // @ts-expect-error We expect this here. As noted in valibot documentation this code is correct but simplifies the types
@@ -69,5 +66,5 @@ export function plainDateTime(
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion typescript/no-unsafe-return
       return dataset as OutputDataset<Temporal.PlainDateTime, PlainDateTimeIssue>;
     },
-  };
+  });
 }

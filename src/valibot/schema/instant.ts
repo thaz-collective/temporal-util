@@ -1,5 +1,5 @@
 import type { BaseIssue, ErrorMessage, BaseSchema } from 'valibot';
-import { _getStandardProps, _addIssue } from 'valibot';
+import { _standardSchema, _addIssue } from 'valibot';
 
 /**
  * Issue raised when the input is not a {@link Temporal.Instant} instance.
@@ -45,16 +45,13 @@ export function instant<const TMessage extends ErrorMessage<InstantIssue> | unde
 ): InstantSchema<TMessage>;
 
 export function instant(message?: ErrorMessage<InstantIssue>): InstantSchema<ErrorMessage<InstantIssue> | undefined> {
-  return {
+  return _standardSchema({
     kind: 'schema',
     type: 'instant',
     reference: instant,
     expects: 'Temporal.Instant',
     async: false,
     message,
-    get '~standard'() {
-      return _getStandardProps(this);
-    },
     '~run'(dataset, config) {
       if (dataset.value instanceof Temporal.Instant) {
         // @ts-expect-error We expect this here. As noted in valibot documentation this code is correct but simplifies the types
@@ -67,5 +64,5 @@ export function instant(message?: ErrorMessage<InstantIssue>): InstantSchema<Err
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion typescript/no-unsafe-return
       return dataset as OutputDataset<Temporal.Instant, InstantIssue>;
     },
-  };
+  });
 }

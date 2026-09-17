@@ -1,5 +1,5 @@
 import type { BaseIssue, ErrorMessage, BaseSchema } from 'valibot';
-import { _getStandardProps, _addIssue } from 'valibot';
+import { _standardSchema, _addIssue } from 'valibot';
 
 /**
  * Issue raised when the input is not a {@link Temporal.ZonedDateTime} instance.
@@ -47,16 +47,13 @@ export function zonedDateTime<const TMessage extends ErrorMessage<ZonedDateTimeI
 export function zonedDateTime(
   message?: ErrorMessage<ZonedDateTimeIssue>,
 ): ZonedDateTimeSchema<ErrorMessage<ZonedDateTimeIssue> | undefined> {
-  return {
+  return _standardSchema({
     kind: 'schema',
     type: 'zoned_date_time',
     reference: zonedDateTime,
     expects: 'Temporal.ZonedDateTime',
     async: false,
     message,
-    get '~standard'() {
-      return _getStandardProps(this);
-    },
     '~run'(dataset, config) {
       if (dataset.value instanceof Temporal.ZonedDateTime) {
         // @ts-expect-error We expect this here. As noted in valibot documentation this code is correct but simplifies the types
@@ -69,5 +66,5 @@ export function zonedDateTime(
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion typescript/no-unsafe-return
       return dataset as OutputDataset<Temporal.ZonedDateTime, ZonedDateTimeIssue>;
     },
-  };
+  });
 }
