@@ -89,6 +89,7 @@ v.parse(schema, '2024-01-01T00:00:00Z'); // Temporal.Instant
 
 | Action                 | Converts to               | Accepts                                                                                                                  |
 | ---------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `t.toDuration()`       | `Temporal.Duration`       | `string` (ISO 8601 duration), `Temporal.Duration`                                                                        |
 | `t.toZonedDateTime()`  | `Temporal.ZonedDateTime`  | `string` (RFC 9557), `Temporal.ZonedDateTime`                                                                            |
 | `t.toInstant()`        | `Temporal.Instant`        | `string` (RFC 9557), `number` (epoch ms), `bigint` (epoch ns), `Date`, `Temporal.ZonedDateTime`, `Temporal.Instant`      |
 | `t.toPlainDateTime()`  | `Temporal.PlainDateTime`  | `string` (RFC 9557), `Temporal.ZonedDateTime`, `Temporal.PlainDateTime`                                                  |
