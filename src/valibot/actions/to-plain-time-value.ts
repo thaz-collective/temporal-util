@@ -56,6 +56,7 @@ export function toPlainTime<TInput, const TMessage extends ErrorMessage<ToPlainT
   message: TMessage,
 ): ToPlainTimeAction<TInput, TMessage>;
 
+// @__NO_SIDE_EFFECTS__
 export function toPlainTime(
   message?: ErrorMessage<ToPlainTimeIssue<unknown>>,
 ): ToPlainTimeAction<unknown, ErrorMessage<ToPlainTimeIssue<unknown>> | undefined> {

@@ -1,4 +1,4 @@
-import type { BaseIssue, ErrorMessage, BaseSchema } from 'valibot';
+import type { BaseIssue, ErrorMessage, BaseSchema, OutputDataset } from 'valibot';
 import { _standardSchema, _addIssue } from 'valibot';
 
 /**
@@ -44,6 +44,7 @@ export function zonedDateTime<const TMessage extends ErrorMessage<ZonedDateTimeI
   message: TMessage,
 ): ZonedDateTimeSchema<TMessage>;
 
+// @__NO_SIDE_EFFECTS__
 export function zonedDateTime(
   message?: ErrorMessage<ZonedDateTimeIssue>,
 ): ZonedDateTimeSchema<ErrorMessage<ZonedDateTimeIssue> | undefined> {
@@ -63,7 +64,7 @@ export function zonedDateTime(
       }
 
       // @ts-expect-error We expect this here. As noted in valibot documentation this code is correct but simplifies the types
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion typescript/no-unsafe-return
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
       return dataset as OutputDataset<Temporal.ZonedDateTime, ZonedDateTimeIssue>;
     },
   });

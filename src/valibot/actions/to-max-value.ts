@@ -21,6 +21,7 @@ export interface TemporalToMaxValueAction<
  *
  * @returns A to max value action.
  */
+// @__NO_SIDE_EFFECTS__
 export function temporalToMaxValue<TInput extends TemporalValueInput, const TRequirement extends TInput>(
   requirement: TRequirement,
 ): TemporalToMaxValueAction<TInput, TRequirement> {

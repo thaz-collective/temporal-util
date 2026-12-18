@@ -56,6 +56,7 @@ export function temporalMinValue<
   const TMessage extends ErrorMessage<TemporalMinValueIssue<TInput, TRequirement>> | undefined,
 >(requirement: TRequirement, message: TMessage): TemporalMinValueAction<TInput, TRequirement, TMessage>;
 
+// @__NO_SIDE_EFFECTS__
 export function temporalMinValue(
   requirement: TemporalValueInput,
   message?: ErrorMessage<TemporalMinValueIssue<TemporalValueInput, TemporalValueInput>>,

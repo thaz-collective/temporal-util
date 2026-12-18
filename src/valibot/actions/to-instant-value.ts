@@ -60,6 +60,7 @@ export function toInstant<TInput, const TMessage extends ErrorMessage<ToInstantI
   message: TMessage,
 ): ToInstantAction<TInput, TMessage>;
 
+// @__NO_SIDE_EFFECTS__
 export function toInstant(
   message?: ErrorMessage<ToInstantIssue<unknown>>,
 ): ToInstantAction<unknown, ErrorMessage<ToInstantIssue<unknown>> | undefined> {

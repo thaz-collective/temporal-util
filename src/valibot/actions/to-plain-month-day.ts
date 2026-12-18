@@ -58,6 +58,7 @@ export function toPlainMonthDay<TInput, const TMessage extends ErrorMessage<ToPl
   message: TMessage,
 ): ToPlainMonthDayAction<TInput, TMessage>;
 
+// @__NO_SIDE_EFFECTS__
 export function toPlainMonthDay(
   message?: ErrorMessage<ToPlainMonthDayIssue<unknown>>,
 ): ToPlainMonthDayAction<unknown, ErrorMessage<ToPlainMonthDayIssue<unknown>> | undefined> {

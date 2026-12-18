@@ -56,6 +56,7 @@ export function temporalGTValue<
   const TMessage extends ErrorMessage<TemporalGTValueIssue<TInput, TRequirement>> | undefined,
 >(requirement: TRequirement, message: TMessage): TemporalGTValueAction<TInput, TRequirement, TMessage>;
 
+// @__NO_SIDE_EFFECTS__
 export function temporalGTValue(
   requirement: TemporalValueInput,
   message?: ErrorMessage<TemporalGTValueIssue<TemporalValueInput, TemporalValueInput>>,

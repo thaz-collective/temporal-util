@@ -56,6 +56,7 @@ export function toPlainDate<TInput, const TMessage extends ErrorMessage<ToPlainD
   message: TMessage,
 ): ToPlainDateAction<TInput, TMessage>;
 
+// @__NO_SIDE_EFFECTS__
 export function toPlainDate(
   message?: ErrorMessage<ToPlainDateIssue<unknown>>,
 ): ToPlainDateAction<unknown, ErrorMessage<ToPlainDateIssue<unknown>> | undefined> {

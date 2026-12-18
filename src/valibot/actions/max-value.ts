@@ -56,6 +56,7 @@ export function temporalMaxValue<
   const TMessage extends ErrorMessage<TemporalMaxValueIssue<TInput, TRequirement>>,
 >(requirement: TRequirement, message: TMessage): TemporalMaxValueAction<TInput, TRequirement, TMessage>;
 
+// @__NO_SIDE_EFFECTS__
 export function temporalMaxValue(
   requirement: TemporalValueInput,
   message?: ErrorMessage<TemporalMaxValueIssue<TemporalValueInput, TemporalValueInput>>,

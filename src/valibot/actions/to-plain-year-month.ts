@@ -59,6 +59,7 @@ export function toPlainYearMonth<
   const TMessage extends ErrorMessage<ToPlainYearMonthIssue<TInput>> | undefined,
 >(message: TMessage): ToPlainYearMonthAction<TInput, TMessage>;
 
+// @__NO_SIDE_EFFECTS__
 export function toPlainYearMonth(
   message?: ErrorMessage<ToPlainYearMonthIssue<unknown>>,
 ): ToPlainYearMonthAction<unknown, ErrorMessage<ToPlainYearMonthIssue<unknown>> | undefined> {

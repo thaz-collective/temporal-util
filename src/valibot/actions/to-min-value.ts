@@ -21,6 +21,7 @@ export interface TemporalToMinValueAction<
  *
  * @returns A to min value action.
  */
+// @__NO_SIDE_EFFECTS__
 export function temporalToMinValue<TInput extends TemporalValueInput, const TRequirement extends TInput>(
   requirement: TRequirement,
 ): TemporalToMinValueAction<TInput, TRequirement> {

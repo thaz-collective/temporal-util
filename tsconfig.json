@@ -5,6 +5,7 @@
     "@thaz/typescript-config/paths.json"
   ],
   "include": ["src", "test", "vite.config.ts"],
+  "exclude": ["node_modules"],
   "compilerOptions": {
     "types": ["node"]
   }

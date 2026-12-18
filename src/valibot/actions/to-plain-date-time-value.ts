@@ -54,6 +54,7 @@ export function toPlainDateTime<TInput, const TMessage extends ErrorMessage<ToPl
   message: TMessage,
 ): ToPlainDateTimeAction<TInput, TMessage>;
 
+// @__NO_SIDE_EFFECTS__
 export function toPlainDateTime(
   message?: ErrorMessage<ToPlainDateTimeIssue<unknown>>,
 ): ToPlainDateTimeAction<unknown, ErrorMessage<ToPlainDateTimeIssue<unknown>> | undefined> {

@@ -1,4 +1,4 @@
-import type { BaseIssue, ErrorMessage, BaseSchema } from 'valibot';
+import type { BaseIssue, ErrorMessage, BaseSchema, OutputDataset } from 'valibot';
 import { _standardSchema, _addIssue } from 'valibot';
 
 /**
@@ -44,6 +44,7 @@ export function plainTime<const TMessage extends ErrorMessage<PlainTimeIssue> | 
   message: TMessage,
 ): PlainTimeSchema<TMessage>;
 
+// @__NO_SIDE_EFFECTS__
 export function plainTime(
   message?: ErrorMessage<PlainTimeIssue>,
 ): PlainTimeSchema<ErrorMessage<PlainTimeIssue> | undefined> {
@@ -63,7 +64,7 @@ export function plainTime(
       }
 
       // @ts-expect-error We expect this here. As noted in valibot documentation this code is correct but simplifies the types
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion typescript/no-unsafe-return
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
       return dataset as OutputDataset<Temporal.PlainTime, PlainTimeIssue>;
     },
   });

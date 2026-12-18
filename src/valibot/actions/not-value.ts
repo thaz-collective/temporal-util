@@ -56,6 +56,7 @@ export function temporalNotValue<
   const TMessage extends ErrorMessage<TemporalNotValueIssue<TInput, TRequirement>> | undefined,
 >(requirement: TRequirement, message: TMessage): TemporalNotValueAction<TInput, TRequirement, TMessage>;
 
+// @__NO_SIDE_EFFECTS__
 export function temporalNotValue(
   requirement: TemporalValueInput,
   message?: ErrorMessage<TemporalNotValueIssue<TemporalValueInput, TemporalValueInput>>,

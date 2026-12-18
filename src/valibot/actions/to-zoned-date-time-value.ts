@@ -52,6 +52,7 @@ export function toZonedDateTime<TInput, const TMessage extends ErrorMessage<ToZo
   message: TMessage,
 ): ToZonedDateTimeAction<TInput, TMessage>;
 
+// @__NO_SIDE_EFFECTS__
 export function toZonedDateTime(
   message?: ErrorMessage<ToZonedDateTimeIssue<unknown>>,
 ): ToZonedDateTimeAction<unknown, ErrorMessage<ToZonedDateTimeIssue<unknown>> | undefined> {

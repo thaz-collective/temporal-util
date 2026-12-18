@@ -1,4 +1,4 @@
-import type { BaseIssue, ErrorMessage, BaseSchema } from 'valibot';
+import type { BaseIssue, ErrorMessage, BaseSchema, OutputDataset } from 'valibot';
 import { _standardSchema, _addIssue } from 'valibot';
 
 /**
@@ -44,6 +44,7 @@ export function instant<const TMessage extends ErrorMessage<InstantIssue> | unde
   message: TMessage,
 ): InstantSchema<TMessage>;
 
+// @__NO_SIDE_EFFECTS__
 export function instant(message?: ErrorMessage<InstantIssue>): InstantSchema<ErrorMessage<InstantIssue> | undefined> {
   return _standardSchema({
     kind: 'schema',
@@ -61,7 +62,7 @@ export function instant(message?: ErrorMessage<InstantIssue>): InstantSchema<Err
       }
 
       // @ts-expect-error We expect this here. As noted in valibot documentation this code is correct but simplifies the types
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion typescript/no-unsafe-return
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
       return dataset as OutputDataset<Temporal.Instant, InstantIssue>;
     },
   });
