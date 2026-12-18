@@ -39,17 +39,12 @@ export default defineConfig({
     },
     entry: {
       index: './src/index.ts',
-      valibot: './src/valibot/index.ts',
     },
     exports: {
       customExports: {
         '.': {
           types: './dist/index.d.mts',
           import: './dist/index.mjs',
-        },
-        './valibot': {
-          types: './dist/valibot.d.mts',
-          import: './dist/valibot.mjs',
         },
       },
     },
@@ -58,7 +53,6 @@ export default defineConfig({
   // https://viteplus.dev/config/test
   // https://viteplus.dev/guide/test
   test: {
-    setupFiles: ['test/setup.ts'],
     coverage: {
       enabled: true,
       include: ['src/**/*.ts'],

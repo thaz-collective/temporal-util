@@ -1,7 +1,6 @@
 # [@thaz/temporal-util](https://github.com/thaz-collective/temporal-util)
 
-Temporal utilities for applications and libraries in the thaz-collective namespace. Provides a preferred `Intl` formatter
-configuration and a set of [Valibot](https://valibot.dev/) schemas and actions for validating, comparing, and transforming
+[Valibot](https://valibot.dev/) schemas and actions for validating, comparing, and transforming
 [`Temporal`](https://tc39.es/proposal-temporal/docs/) values.
 
 ---
@@ -9,23 +8,17 @@ configuration and a set of [Valibot](https://valibot.dev/) schemas and actions f
 ## Installation
 
 ```bash
-vp add @thaz/temporal-util temporal-polyfill valibot
+vp add @thaz/temporal-util valibot
 ```
 
 ---
 
 ## Requirements
 
-This library assumes a global `Temporal` (and Temporal-aware `Intl`) is already available at runtime — it does not
-bundle or import a Temporal polyfill itself. If you need one then [`temporal-polyfill`](https://www.npmjs.com/package/temporal-polyfill)
-is the recommendation. In your application's entry point, before any code from this package
-runs:
+This library uses the global `Temporal` and does not bundle or import a polyfill. Runtimes with
+native `Temporal`, such as Node.js 26, need no extra setup.
 
-```ts
-import 'temporal-polyfill/full/global';
-```
-
-And in your `tsconfig.json`:
+Add the `Temporal` types in your `tsconfig.json`:
 
 ```json
 {
@@ -35,60 +28,30 @@ And in your `tsconfig.json`:
 }
 ```
 
-If your runtime ships native `Temporal` support, `temporal-polyfill` will detect and prefer it automatically — the
-import above is still required to guarantee the ambient global is installed one way or the other. If you are sure `Temporal`
-is in your runtime, then you do not need to install `temporal-polyfill`
+### Runtimes without native `Temporal`
 
----
+If your runtime doesn't have `Temporal` yet, such as Node.js 24, we recommend
+[`temporal-polyfill`](https://www.npmjs.com/package/temporal-polyfill):
 
-## Entry points
+```bash
+vp add temporal-polyfill
+```
 
-| Import                        | Contents                                                                     |
-| ----------------------------- | ---------------------------------------------------------------------------- |
-| `@thaz/temporal-util`         | `Intl.DateTimeFormat` builders for `Temporal` values and environment helpers |
-| `@thaz/temporal-util/valibot` | Valibot schemas and actions for `Temporal` values                            |
-
----
-
-## Formatters
-
-Builders around the ambient, Temporal-aware `Intl.DateTimeFormat`.
-
-Use this higher up the rendering tree so we only calculate it once rather than rebuilding the formatter often
+Import it in your application's entry point, before any code from this package runs:
 
 ```ts
-import {
-  buildPlainDateFormatter,
-  buildPlainTimeFormatter,
-  buildDateTimeZoneAwareFormatter,
-  formatTemporal,
-} from '@thaz/temporal-util';
-
-const plainDateFormatter = buildPlainDateFormatter({ locale: 'en-US' });
-plainDateFormatter.format(Temporal.PlainDate.from('2024-01-01'));
-// OR
-formatTemporal(Temporal.PlainDate.from('2024-01-01'), plainDateFormatter);
-
-const plainTimeFormatter = buildPlainTimeFormatter({ locale: 'en-GB' });
-plainTimeFormatter.format(Temporal.PlainTime.from('08:30:00'));
-// OR
-formatTemporal(Temporal.PlainTime.from('08:30:00'), plainTimeFormatter);
-
-const dateTimeZoneAwareFormatter = buildDateTimeZoneAwareFormatter({ locale: 'en-US', timeZone: 'America/New_York' });
-dateTimeZoneAwareFormatter.format(Temporal.Instant.fromEpochMilliseconds(0));
-// OR
-formatTemporal(Temporal.Instant.fromEpochMilliseconds(0), dateTimeZoneAwareFormatter);
+import 'temporal-polyfill/full/global';
 ```
 
 ---
 
-## Valibot schemas
+## Schemas
 
 Type-only schemas that accept a single `Temporal` instance and issue otherwise - they don't parse strings, they just
 validate that the input is already the correct `Temporal` type.
 
 ```ts
-import * as t from '@thaz/temporal-util/valibot';
+import * as t from '@thaz/temporal-util';
 
 import * as v from 'valibot';
 
@@ -110,12 +73,12 @@ const schema = v.object({
 
 ---
 
-## Valibot transformation actions
+## Transformation actions
 
 Convert other input types into a `Temporal` value, adding an issue when the conversion fails.
 
 ```ts
-import * as t from '@thaz/temporal-util/valibot';
+import * as t from '@thaz/temporal-util';
 
 import * as v from 'valibot';
 
@@ -136,14 +99,14 @@ v.parse(schema, '2024-01-01T00:00:00Z'); // Temporal.Instant
 
 ---
 
-## Valibot validation actions
+## Validation actions
 
 Comparison actions for the five `Temporal` value types (`ZonedDateTime`, `Instant`, `PlainDateTime`, `PlainDate`,
 `PlainTime`). Each pairs the piped value against a `requirement` of the same `Temporal` type and adds an issue when the
 comparison fails.
 
 ```ts
-import * as t from '@thaz/temporal-util/valibot';
+import * as t from '@thaz/temporal-util';
 
 import * as v from 'valibot';
 
@@ -168,16 +131,29 @@ v.parse(schema, Temporal.PlainDate.from('2023-12-31')); // throws ValiError
 | `t.temporalValues(requirement[])`    | value equals any element of `requirement`       |
 | `t.temporalNotValues(requirement[])` | value equals no element of `requirement`        |
 
+Equality uses `Temporal`'s `compare()`, so it ignores the time zone and calendar. For example, two `ZonedDateTime` values
+for the same instant in different time zones are equal.
+
+A value whose type differs from the `requirement` always fails, except with `temporalNotValue` and `temporalNotValues`,
+where it passes. To accept more than one `Temporal` type, put the check inside each `union` option:
+
+```ts
+const schema = v.union([
+  v.pipe(t.plainDate(), t.temporalMinValue(Temporal.PlainDate.from('2024-01-01'))),
+  v.pipe(t.instant(), t.temporalMinValue(Temporal.Instant.from('2024-01-01T00:00:00Z'))),
+]);
+```
+
 ---
 
-## Valibot clamp actions
+## Clamp actions
 
 Rewrite an already-typed `Temporal` value in place when it falls outside a bound, instead of raising an issue.
 Unlike `temporalMinValue`/`temporalMaxValue`, these never fail validation - they silently clamp the value to
-`requirement`.
+`requirement`. A value whose type differs from the `requirement` is left unchanged.
 
 ```ts
-import * as t from '@thaz/temporal-util/valibot';
+import * as t from '@thaz/temporal-util';
 
 import * as v from 'valibot';
 
@@ -201,5 +177,5 @@ v.parse(schema, Temporal.PlainDate.from('2025-06-01')); // -> 2024-12-31 (clampe
 ## References
 
 - [Temporal proposal](https://tc39.es/proposal-temporal/docs/) - the `Temporal` API these utilities are built around
-- [`temporal-polyfill`](https://www.npmjs.com/package/temporal-polyfill) - the polyfill this package targets as a peer if you don't already have the `Temporal` API in your runtime
+- [`temporal-polyfill`](https://www.npmjs.com/package/temporal-polyfill) - the recommended polyfill for runtimes without native `Temporal`
 - [Valibot](https://valibot.dev/) - the schema library these schemas and actions extend

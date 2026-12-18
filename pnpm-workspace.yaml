@@ -9,7 +9,6 @@ catalog:
   '@types/node': 26.6.12
   '@vitest/coverage-istanbul': 5.1.2
   '@vitest/ui': 5.1.2
-  temporal-polyfill: 1.0.9
   typescript: 7.1.2
   valibot: 1.6.0
   vite-plus: 1.11.1
