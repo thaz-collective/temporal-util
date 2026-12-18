@@ -13,10 +13,17 @@ catalog:
   valibot: 1.6.0
   vite-plus: 1.11.1
 
+# https://pnpm.io/settings/other#catalogmode
 catalogMode: prefer
+# https://pnpm.io/settings#minimumreleaseage
+# https://pnpm.io/supply-chain-security#delay-dependency-updates
+# 3 days just to be safe with the uptick of supply chain attacks
 # Watch this issue: https://github.com/pnpm/pnpm/issues/11238
-minimumReleaseAge: 4320 # 3 days just to be safe with the uptick of supply chain attacks
+minimumReleaseAge: 4320
+# https://pnpm.io/settings/other#saveprefix - Save exact versions to package.json instead of broad ranges
+savePrefix: ''
 
+# https://pnpm.io/settings/dependency-resolution#minimumreleaseageexclude
 minimumReleaseAgeExclude:
   - '@thaz/oxfmt-config@1.0.0-rc.5'
   - '@thaz/oxlint-config@1.0.0-rc.5'
