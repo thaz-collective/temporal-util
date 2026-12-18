@@ -44,57 +44,37 @@ describe('toPlainDateTime', () => {
   describe('should transform to Temporal.PlainDateTime', () => {
     const action = toPlainDateTime();
 
-    test('converts a ZonedDateTime ISO string', () => {
-      const value = '2024-01-15T10:30:00+00:00[UTC]';
-
+    test.each([
+      [
+        'a ZonedDateTime ISO string',
+        '2024-01-15T10:30:00+00:00[UTC]',
+        Temporal.ZonedDateTime.from('2024-01-15T10:30:00+00:00[UTC]').toPlainDateTime(),
+      ],
+      [
+        'a ZonedDateTime string with named timezone',
+        '2024-06-15T12:00:00-05:00[America/Chicago]',
+        Temporal.ZonedDateTime.from('2024-06-15T12:00:00-05:00[America/Chicago]').toPlainDateTime(),
+      ],
+      ['a PlainDateTime ISO string', '2024-06-15T10:30:00', Temporal.PlainDateTime.from('2024-06-15T10:30:00')],
+      [
+        'a PlainDateTime string with sub-seconds',
+        '2024-01-01T00:00:00.123',
+        Temporal.PlainDateTime.from('2024-01-01T00:00:00.123'),
+      ],
+      [
+        'a PlainDate ISO string, defaulting the time to midnight',
+        '2024-06-15',
+        Temporal.PlainDateTime.from('2024-06-15'),
+      ],
+      [
+        'a Temporal.ZonedDateTime',
+        Temporal.ZonedDateTime.from('2024-01-15T09:00:00-05:00[America/New_York]'),
+        Temporal.ZonedDateTime.from('2024-01-15T09:00:00-05:00[America/New_York]').toPlainDateTime(),
+      ],
+    ])('converts %s', (_name, value, expected) => {
       expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
         typed: true,
-        value: Temporal.ZonedDateTime.from(value).toPlainDateTime(),
-      });
-    });
-
-    test('converts a ZonedDateTime string with named timezone', () => {
-      const value = '2024-06-15T12:00:00-05:00[America/Chicago]';
-
-      expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
-        typed: true,
-        value: Temporal.ZonedDateTime.from(value).toPlainDateTime(),
-      });
-    });
-
-    test('converts a PlainDateTime ISO string', () => {
-      const value = '2024-06-15T10:30:00';
-
-      expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
-        typed: true,
-        value: Temporal.PlainDateTime.from(value),
-      });
-    });
-
-    test('converts a PlainDateTime string with sub-seconds', () => {
-      const value = '2024-01-01T00:00:00.123';
-
-      expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
-        typed: true,
-        value: Temporal.PlainDateTime.from(value),
-      });
-    });
-
-    test('converts a PlainDate ISO string, defaulting the time to midnight', () => {
-      const value = '2024-06-15';
-
-      expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
-        typed: true,
-        value: Temporal.PlainDateTime.from(value),
-      });
-    });
-
-    test('converts a Temporal.ZonedDateTime', () => {
-      const zdt = Temporal.ZonedDateTime.from('2024-01-15T09:00:00-05:00[America/New_York]');
-
-      expect(action['~run']({ typed: true, value: zdt }, {})).toStrictEqual({
-        typed: true,
-        value: zdt.toPlainDateTime(),
+        value: expected,
       });
     });
 
@@ -121,25 +101,15 @@ describe('toPlainDateTime', () => {
       abortPipeEarly: undefined,
     };
 
-    test('for undefined', () => {
-      expect(action['~run']({ typed: true, value: undefined }, {})).toStrictEqual({
-        typed: false,
-        value: undefined,
-        issues: [{ ...baseIssue, input: undefined, received: '"Invalid conversion option"' }],
-      });
-    });
-
-    test('for null', () => {
-      expect(action['~run']({ typed: true, value: null }, {})).toStrictEqual({
-        typed: false,
-        value: null,
-        issues: [{ ...baseIssue, input: null, received: '"Invalid conversion option"' }],
-      });
-    });
-
-    test('for plain objects', () => {
-      const value = {};
-
+    test.each([
+      ['undefined', undefined],
+      ['null', null],
+      ['plain objects', {}],
+      ['NaN', Number.NaN],
+      ['numbers', 0],
+      ['Temporal.Instant', Temporal.Instant.fromEpochMilliseconds(0)],
+      ['Temporal.PlainDate', Temporal.PlainDate.from('2024-01-01')],
+    ])('for %s', (_name, value) => {
       expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
         typed: false,
         value,
@@ -147,71 +117,15 @@ describe('toPlainDateTime', () => {
       });
     });
 
-    test('for NaN', () => {
-      expect(action['~run']({ typed: true, value: Number.NaN }, {})).toStrictEqual({
-        typed: false,
-        value: Number.NaN,
-        issues: [{ ...baseIssue, input: Number.NaN, received: '"Invalid conversion option"' }],
-      });
-    });
-
-    test('for numbers', () => {
-      const value = 0;
-
-      expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
-        typed: false,
-        value,
-        issues: [{ ...baseIssue, input: value, received: '"Invalid conversion option"' }],
-      });
-    });
-
-    test('for invalid strings', () => {
-      const value = 'not-a-datetime';
-
+    test.each([
+      ['invalid strings', 'not-a-datetime'],
+      ['instant strings (Z designator not supported)', '2024-06-01T12:00:00Z'],
+      ['plain time strings', '14:30:00'],
+    ])('for %s', (_name, value) => {
       expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
         typed: false,
         value,
         issues: [{ ...baseIssue, input: value, received: `"${value}"` }],
-      });
-    });
-
-    test('for instant strings (Z designator not supported)', () => {
-      const value = '2024-06-01T12:00:00Z';
-
-      expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
-        typed: false,
-        value,
-        issues: [{ ...baseIssue, input: value, received: `"${value}"` }],
-      });
-    });
-
-    test('for plain time strings', () => {
-      const value = '14:30:00';
-
-      expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
-        typed: false,
-        value,
-        issues: [{ ...baseIssue, input: value, received: `"${value}"` }],
-      });
-    });
-
-    test('for Temporal.Instant', () => {
-      const value = Temporal.Instant.fromEpochMilliseconds(0);
-
-      expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
-        typed: false,
-        value,
-        issues: [{ ...baseIssue, input: value, received: '"Invalid conversion option"' }],
-      });
-    });
-
-    test('for Temporal.PlainDate', () => {
-      const value = Temporal.PlainDate.from('2024-01-01');
-
-      expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
-        typed: false,
-        value,
-        issues: [{ ...baseIssue, input: value, received: '"Invalid conversion option"' }],
       });
     });
   });

@@ -3,7 +3,7 @@ import { describe, expect, test } from 'vite-plus/test';
 import { pipe, safeParse, union } from 'valibot';
 
 import type { TemporalLTValueAction, TemporalLTValueIssue } from '#src/actions/lt-value';
-import type { ZonedDateTimeIssue } from '#src/index';
+import type { TemporalValueInput, ZonedDateTimeIssue } from '#src/index';
 import { temporalLTValue } from '#src/actions/lt-value';
 import { instant, plainDate } from '#src/index';
 
@@ -46,9 +46,6 @@ describe('should return action object', () => {
 });
 
 describe('zonedDateTime', () => {
-  const req = Temporal.ZonedDateTime.from('2024-06-01T12:00:00+00:00[UTC]');
-  const zdtAction = temporalLTValue(req, 'message');
-
   test('untyped inputs', () => {
     const value = Temporal.ZonedDateTime.from('2024-06-01T12:00:00+00:00[UTC]');
     const issues: [ZonedDateTimeIssue] = [
@@ -68,17 +65,57 @@ describe('zonedDateTime', () => {
       issues,
     });
   });
+});
+
+describe.each([
+  {
+    name: 'zonedDateTime',
+    req: Temporal.ZonedDateTime.from('2024-06-01T12:00:00+00:00[UTC]'),
+    before: Temporal.ZonedDateTime.from('2024-01-01T00:00:00+00:00[UTC]'),
+    equal: Temporal.ZonedDateTime.from('2024-06-01T12:00:00+00:00[UTC]'),
+    after: Temporal.ZonedDateTime.from('2024-12-01T00:00:00+00:00[UTC]'),
+  },
+  {
+    name: 'instant',
+    req: Temporal.Instant.fromEpochMilliseconds(1_000_000),
+    before: Temporal.Instant.fromEpochMilliseconds(500_000),
+    equal: Temporal.Instant.fromEpochMilliseconds(1_000_000),
+    after: Temporal.Instant.fromEpochMilliseconds(2_000_000),
+  },
+  {
+    name: 'plainDateTime',
+    req: Temporal.PlainDateTime.from('2024-06-01T12:00:00'),
+    before: Temporal.PlainDateTime.from('2024-01-01T00:00:00'),
+    equal: Temporal.PlainDateTime.from('2024-06-01T12:00:00'),
+    after: Temporal.PlainDateTime.from('2024-12-01T00:00:00'),
+  },
+  {
+    name: 'plainDate',
+    req: Temporal.PlainDate.from('2024-06-01'),
+    before: Temporal.PlainDate.from('2024-01-01'),
+    equal: Temporal.PlainDate.from('2024-06-01'),
+    after: Temporal.PlainDate.from('2024-12-12'),
+  },
+  {
+    name: 'plainTime',
+    req: Temporal.PlainTime.from('12:00:00'),
+    before: Temporal.PlainTime.from('08:00:00'),
+    equal: Temporal.PlainTime.from('12:00:00'),
+    after: Temporal.PlainTime.from('18:00:00'),
+  },
+])('$name', ({ req, before, equal, after }) => {
+  const action = temporalLTValue<TemporalValueInput, TemporalValueInput, 'message'>(req, 'message');
 
   describe('should return dataset without issues', () => {
     test('for value before requirement', () => {
-      const value = Temporal.ZonedDateTime.from('2024-01-01T00:00:00+00:00[UTC]');
+      const value = before;
 
-      expect(zdtAction['~run']({ typed: true, value }, {})).toStrictEqual({ typed: true, value });
+      expect(action['~run']({ typed: true, value }, {})).toStrictEqual({ typed: true, value });
     });
   });
 
   describe('should return dataset with issues', () => {
-    const baseIssue: Omit<TemporalLTValueIssue<Temporal.ZonedDateTime, typeof req>, 'input' | 'received'> = {
+    const baseIssue: Omit<TemporalLTValueIssue<TemporalValueInput, TemporalValueInput>, 'input' | 'received'> = {
       kind: 'validation',
       type: 'temporal_lt_value',
       expected: `<${req.toJSON()}`,
@@ -91,212 +128,11 @@ describe('zonedDateTime', () => {
       abortPipeEarly: undefined,
     };
 
-    test('for value equal to requirement', () => {
-      const value = Temporal.ZonedDateTime.from('2024-06-01T12:00:00+00:00[UTC]');
-
-      expect(zdtAction['~run']({ typed: true, value }, {})).toStrictEqual({
-        typed: true,
-        value,
-        issues: [{ ...baseIssue, input: value, received: value.toJSON() }],
-      });
-    });
-
-    test('for value after requirement', () => {
-      const value = Temporal.ZonedDateTime.from('2024-12-01T00:00:00+00:00[UTC]');
-
-      expect(zdtAction['~run']({ typed: true, value }, {})).toStrictEqual({
-        typed: true,
-        value,
-        issues: [{ ...baseIssue, input: value, received: value.toJSON() }],
-      });
-    });
-  });
-});
-
-describe('instant', () => {
-  const req = Temporal.Instant.fromEpochMilliseconds(1_000_000);
-  const instantAction = temporalLTValue(req, 'message');
-
-  describe('should return dataset without issues', () => {
-    test('for value before requirement', () => {
-      const value = Temporal.Instant.fromEpochMilliseconds(500_000);
-
-      expect(instantAction['~run']({ typed: true, value }, {})).toStrictEqual({ typed: true, value });
-    });
-  });
-
-  describe('should return dataset with issues', () => {
-    const baseIssue: Omit<TemporalLTValueIssue<Temporal.Instant, typeof req>, 'input' | 'received'> = {
-      kind: 'validation',
-      type: 'temporal_lt_value',
-      expected: `<${req.toJSON()}`,
-      message: 'message',
-      requirement: req,
-      path: undefined,
-      issues: undefined,
-      lang: undefined,
-      abortEarly: undefined,
-      abortPipeEarly: undefined,
-    };
-
-    test('for value equal to requirement', () => {
-      const value = Temporal.Instant.fromEpochMilliseconds(1_000_000);
-
-      expect(instantAction['~run']({ typed: true, value }, {})).toStrictEqual({
-        typed: true,
-        value,
-        issues: [{ ...baseIssue, input: value, received: value.toJSON() }],
-      });
-    });
-
-    test('for value after requirement', () => {
-      const value = Temporal.Instant.fromEpochMilliseconds(2_000_000);
-
-      expect(instantAction['~run']({ typed: true, value }, {})).toStrictEqual({
-        typed: true,
-        value,
-        issues: [{ ...baseIssue, input: value, received: value.toJSON() }],
-      });
-    });
-  });
-});
-
-describe('plainDateTime', () => {
-  const req = Temporal.PlainDateTime.from('2024-06-01T12:00:00');
-  const dtAction = temporalLTValue(req, 'message');
-
-  describe('should return dataset without issues', () => {
-    test('for value before requirement', () => {
-      const value = Temporal.PlainDateTime.from('2024-01-01T00:00:00');
-
-      expect(dtAction['~run']({ typed: true, value }, {})).toStrictEqual({ typed: true, value });
-    });
-  });
-
-  describe('should return dataset with issues', () => {
-    const baseIssue: Omit<TemporalLTValueIssue<Temporal.PlainDateTime, typeof req>, 'input' | 'received'> = {
-      kind: 'validation',
-      type: 'temporal_lt_value',
-      expected: `<${req.toJSON()}`,
-      message: 'message',
-      requirement: req,
-      path: undefined,
-      issues: undefined,
-      lang: undefined,
-      abortEarly: undefined,
-      abortPipeEarly: undefined,
-    };
-
-    test('for value equal to requirement', () => {
-      const value = Temporal.PlainDateTime.from('2024-06-01T12:00:00');
-
-      expect(dtAction['~run']({ typed: true, value }, {})).toStrictEqual({
-        typed: true,
-        value,
-        issues: [{ ...baseIssue, input: value, received: value.toJSON() }],
-      });
-    });
-
-    test('for value after requirement', () => {
-      const value = Temporal.PlainDateTime.from('2024-12-01T00:00:00');
-
-      expect(dtAction['~run']({ typed: true, value }, {})).toStrictEqual({
-        typed: true,
-        value,
-        issues: [{ ...baseIssue, input: value, received: value.toJSON() }],
-      });
-    });
-  });
-});
-
-describe('plainDate', () => {
-  const requirement = Temporal.PlainDate.from('2024-06-01');
-  const dateAction = temporalLTValue(requirement, 'message');
-
-  describe('should return dataset without issues', () => {
-    test('for value before requirement', () => {
-      const value = Temporal.PlainDate.from('2024-01-01');
-
-      expect(dateAction['~run']({ typed: true, value }, {})).toStrictEqual({ typed: true, value });
-    });
-  });
-
-  describe('should return dataset with issues', () => {
-    const baseIssue: Omit<TemporalLTValueIssue<Temporal.PlainDate, typeof requirement>, 'input' | 'received'> = {
-      kind: 'validation',
-      type: 'temporal_lt_value',
-      expected: `<${requirement.toJSON()}`,
-      message: 'message',
-      requirement,
-      path: undefined,
-      issues: undefined,
-      lang: undefined,
-      abortEarly: undefined,
-      abortPipeEarly: undefined,
-    };
-
-    test('for value equal to requirement', () => {
-      const value = Temporal.PlainDate.from('2024-06-01');
-
-      expect(dateAction['~run']({ typed: true, value }, {})).toStrictEqual({
-        typed: true,
-        value,
-        issues: [{ ...baseIssue, input: value, received: value.toJSON() }],
-      });
-    });
-
-    test('for value after requirement', () => {
-      const value = Temporal.PlainDate.from('2024-12-12');
-
-      expect(dateAction['~run']({ typed: true, value }, {})).toStrictEqual({
-        typed: true,
-        value,
-        issues: [{ ...baseIssue, input: value, received: value.toJSON() }],
-      });
-    });
-  });
-});
-
-describe('plainTime', () => {
-  const req = Temporal.PlainTime.from('12:00:00');
-  const timeAction = temporalLTValue(req, 'message');
-
-  describe('should return dataset without issues', () => {
-    test('for value before requirement', () => {
-      const value = Temporal.PlainTime.from('08:00:00');
-
-      expect(timeAction['~run']({ typed: true, value }, {})).toStrictEqual({ typed: true, value });
-    });
-  });
-
-  describe('should return dataset with issues', () => {
-    const baseIssue: Omit<TemporalLTValueIssue<Temporal.PlainTime, typeof req>, 'input' | 'received'> = {
-      kind: 'validation',
-      type: 'temporal_lt_value',
-      expected: `<${req.toJSON()}`,
-      message: 'message',
-      requirement: req,
-      path: undefined,
-      issues: undefined,
-      lang: undefined,
-      abortEarly: undefined,
-      abortPipeEarly: undefined,
-    };
-
-    test('for value equal to requirement', () => {
-      const value = Temporal.PlainTime.from('12:00:00');
-
-      expect(timeAction['~run']({ typed: true, value }, {})).toStrictEqual({
-        typed: true,
-        value,
-        issues: [{ ...baseIssue, input: value, received: value.toJSON() }],
-      });
-    });
-
-    test('for value after requirement', () => {
-      const value = Temporal.PlainTime.from('18:00:00');
-
-      expect(timeAction['~run']({ typed: true, value }, {})).toStrictEqual({
+    test.each([
+      ['equal to', equal],
+      ['after', after],
+    ])('for value %s requirement', (_name, value) => {
+      expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
         typed: true,
         value,
         issues: [{ ...baseIssue, input: value, received: value.toJSON() }],
@@ -308,23 +144,16 @@ describe('plainTime', () => {
 describe('mismatched Temporal types', () => {
   const date = Temporal.PlainDate.from('2024-06-01');
   const epoch = Temporal.Instant.from('2024-06-01T00:00:00Z');
-  const input = union([plainDate(), instant()]);
 
-  test('should add an issue for an instant against a plainDate requirement', () => {
-    const result = safeParse(pipe(input, temporalLTValue(date)), epoch);
-
-    expect(result.success).toBeFalsy();
-    expect(result.issues).toMatchObject([
-      { expected: `<${date.toJSON()}`, received: epoch.toJSON(), requirement: date },
-    ]);
-  });
-
-  test('should add an issue for a plainDate against an instant requirement', () => {
-    const result = safeParse(pipe(input, temporalLTValue(epoch)), date);
+  test.each([
+    ['an instant against a plainDate requirement', epoch, date],
+    ['a plainDate against an instant requirement', date, epoch],
+  ])('should add an issue for %s', (_name, value, requirement) => {
+    const result = safeParse(pipe(union([plainDate(), instant()]), temporalLTValue(requirement)), value);
 
     expect(result.success).toBeFalsy();
     expect(result.issues).toMatchObject([
-      { expected: `<${epoch.toJSON()}`, received: date.toJSON(), requirement: epoch },
+      { expected: `<${requirement.toJSON()}`, received: value.toJSON(), requirement },
     ]);
   });
 });

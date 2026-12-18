@@ -46,27 +46,12 @@ describe('duration', () => {
   describe('should return dataset without issues', () => {
     const schema = duration();
 
-    test('for zero duration', () => {
-      const value = new Temporal.Duration();
-
-      expect(schema['~run']({ value }, {})).toStrictEqual({ typed: true, value });
-    });
-
-    test('for duration with hours', () => {
-      const value = Temporal.Duration.from({ hours: 1 });
-
-      expect(schema['~run']({ value }, {})).toStrictEqual({ typed: true, value });
-    });
-
-    test('for duration with multiple fields', () => {
-      const value = Temporal.Duration.from({ years: 1, months: 2, days: 3, hours: 4 });
-
-      expect(schema['~run']({ value }, {})).toStrictEqual({ typed: true, value });
-    });
-
-    test('for negative duration', () => {
-      const value = Temporal.Duration.from({ hours: -5 });
-
+    test.each([
+      ['zero duration', new Temporal.Duration()],
+      ['duration with hours', Temporal.Duration.from({ hours: 1 })],
+      ['duration with multiple fields', Temporal.Duration.from({ years: 1, months: 2, days: 3, hours: 4 })],
+      ['negative duration', Temporal.Duration.from({ hours: -5 })],
+    ])('for %s', (_name, value) => {
       expect(schema['~run']({ value }, {})).toStrictEqual({ typed: true, value });
     });
   });
@@ -86,101 +71,23 @@ describe('duration', () => {
       abortPipeEarly: undefined,
     };
 
-    test('for iso duration strings', () => {
-      expect(schema['~run']({ value: 'PT1H' }, {})).toStrictEqual({
-        typed: false,
-        value: 'PT1H',
-        issues: [{ ...baseIssue, input: 'PT1H', received: '"PT1H"' }],
-      });
-    });
-
-    test('for null', () => {
-      expect(schema['~run']({ value: null }, {})).toStrictEqual({
-        typed: false,
-        value: null,
-        issues: [{ ...baseIssue, input: null, received: 'null' }],
-      });
-    });
-
-    test('for undefined', () => {
-      expect(schema['~run']({ value: undefined }, {})).toStrictEqual({
-        typed: false,
-        value: undefined,
-        issues: [{ ...baseIssue, input: undefined, received: 'undefined' }],
-      });
-    });
-
-    test('for numbers', () => {
-      expect(schema['~run']({ value: 0 }, {})).toStrictEqual({
-        typed: false,
-        value: 0,
-        issues: [{ ...baseIssue, input: 0, received: '0' }],
-      });
-    });
-
-    test('for booleans', () => {
-      expect(schema['~run']({ value: true }, {})).toStrictEqual({
-        typed: false,
-        value: true,
-        issues: [{ ...baseIssue, input: true, received: 'true' }],
-      });
-    });
-
-    test('for objects', () => {
-      expect(schema['~run']({ value: {} }, {})).toStrictEqual({
-        typed: false,
-        value: {},
-        issues: [{ ...baseIssue, input: {}, received: 'Object' }],
-      });
-    });
-
-    test('for Temporal.ZonedDateTime', () => {
-      const value = Temporal.ZonedDateTime.from('2024-01-01T00:00:00+00:00[UTC]');
-
+    test.each([
+      ['iso duration strings', 'PT1H', '"PT1H"'],
+      ['null', null, 'null'],
+      ['undefined', undefined, 'undefined'],
+      ['numbers', 0, '0'],
+      ['booleans', true, 'true'],
+      ['objects', {}, 'Object'],
+      ['Temporal.ZonedDateTime', Temporal.ZonedDateTime.from('2024-01-01T00:00:00+00:00[UTC]'), 'ZonedDateTime'],
+      ['Temporal.Instant', Temporal.Instant.fromEpochMilliseconds(0), 'Instant'],
+      ['Temporal.PlainDateTime', Temporal.PlainDateTime.from('2024-01-01T10:00:00'), 'PlainDateTime'],
+      ['Temporal.PlainDate', Temporal.PlainDate.from('2024-01-01'), 'PlainDate'],
+      ['Temporal.PlainTime', Temporal.PlainTime.from('12:00:00'), 'PlainTime'],
+    ])('for %s', (_name, value, received) => {
       expect(schema['~run']({ value }, {})).toStrictEqual({
         typed: false,
         value,
-        issues: [{ ...baseIssue, input: value, received: 'ZonedDateTime' }],
-      });
-    });
-
-    test('for Temporal.Instant', () => {
-      const value = Temporal.Instant.fromEpochMilliseconds(0);
-
-      expect(schema['~run']({ value }, {})).toStrictEqual({
-        typed: false,
-        value,
-        issues: [{ ...baseIssue, input: value, received: 'Instant' }],
-      });
-    });
-
-    test('for Temporal.PlainDateTime', () => {
-      const value = Temporal.PlainDateTime.from('2024-01-01T10:00:00');
-
-      expect(schema['~run']({ value }, {})).toStrictEqual({
-        typed: false,
-        value,
-        issues: [{ ...baseIssue, input: value, received: 'PlainDateTime' }],
-      });
-    });
-
-    test('for Temporal.PlainDate', () => {
-      const value = Temporal.PlainDate.from('2024-01-01');
-
-      expect(schema['~run']({ value }, {})).toStrictEqual({
-        typed: false,
-        value,
-        issues: [{ ...baseIssue, input: value, received: 'PlainDate' }],
-      });
-    });
-
-    test('for Temporal.PlainTime', () => {
-      const value = Temporal.PlainTime.from('12:00:00');
-
-      expect(schema['~run']({ value }, {})).toStrictEqual({
-        typed: false,
-        value,
-        issues: [{ ...baseIssue, input: value, received: 'PlainTime' }],
+        issues: [{ ...baseIssue, input: value, received }],
       });
     });
   });
