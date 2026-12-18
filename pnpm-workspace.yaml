@@ -1,47 +1,63 @@
+# https://pnpm.io/settings/dependency-resolution#blockexoticsubdeps
 blockExoticSubdeps: true
 
+# https://pnpm.io/catalogs#the-catalog-protocol-catalog
 catalog:
-  '@thaz/oxfmt-config': 1.0.0-rc.4
-  '@thaz/oxlint-config': 1.0.0-rc.4
-  '@thaz/typescript-config': 1.0.0-rc.3
-  '@types/node': 24.13.4
-  '@vitest/coverage-istanbul': 4.1.11
-  '@vitest/ui': 4.1.11
-  temporal-polyfill: 1.0.5
-  typescript: 6.0.3
-  valibot: 1.5.0
-  vite: npm:@voidzero-dev/vite-plus-core@0.3.2
-  vite-plugin-externalize-deps: 0.10.0
-  vite-plus: 0.3.2
-  vitest: 4.1.11
+  '@thaz/oxfmt-config': 1.0.0-rc.5
+  '@thaz/oxlint-config': 1.0.0-rc.5
+  '@thaz/typescript-config': 1.0.0-rc.4
+  '@types/node': 26.6.12
+  '@vitest/coverage-istanbul': 5.1.2
+  '@vitest/ui': 5.1.2
+  temporal-polyfill: 1.0.9
+  typescript: 7.1.2
+  valibot: 1.6.0
+  vite-plus: 1.11.1
 
 catalogMode: prefer
 # Watch this issue: https://github.com/pnpm/pnpm/issues/11238
 minimumReleaseAge: 4320 # 3 days just to be safe with the uptick of supply chain attacks
 
 minimumReleaseAgeExclude:
-  - '@thaz/oxfmt-config@1.0.0-rc.4'
-  - '@thaz/oxlint-config@1.0.0-rc.4'
-  - '@thaz/typescript-config@1.0.0-rc.3'
-  - '@voidzero-dev/vite-plus-core@0.3.2'
-  - '@voidzero-dev/vite-plus-darwin-arm64@0.3.2'
-  - '@voidzero-dev/vite-plus-darwin-x64@0.3.2'
-  - '@voidzero-dev/vite-plus-linux-arm64-gnu@0.3.2'
-  - '@voidzero-dev/vite-plus-linux-arm64-musl@0.3.2'
-  - '@voidzero-dev/vite-plus-linux-x64-gnu@0.3.2'
-  - '@voidzero-dev/vite-plus-linux-x64-musl@0.3.2'
-  - '@voidzero-dev/vite-plus-win32-arm64-msvc@0.3.2'
-  - '@voidzero-dev/vite-plus-win32-x64-msvc@0.3.2'
-  - vite-plus@0.3.2
-
-overrides:
-  vite: 'catalog:'
-  vitest: 'catalog:'
-
-peerDependencyRules:
-  allowAny:
-    - vite
-    - vitest
-  allowedVersions:
-    vite: '*'
-    vitest: '*'
+  - '@thaz/oxfmt-config@1.0.0-rc.5'
+  - '@thaz/oxlint-config@1.0.0-rc.5'
+  - '@thaz/typescript-config@1.0.0-rc.4'
+  - '@typescript/typescript-aix-ppc64@7.1.2'
+  - '@typescript/typescript-android-arm64@7.1.2'
+  - '@typescript/typescript-darwin-arm64@7.1.2'
+  - '@typescript/typescript-darwin-x64@7.1.2'
+  - '@typescript/typescript-freebsd-arm64@7.1.2'
+  - '@typescript/typescript-freebsd-x64@7.1.2'
+  - '@typescript/typescript-linux-arm64@7.1.2'
+  - '@typescript/typescript-linux-arm@7.1.2'
+  - '@typescript/typescript-linux-loong64@7.1.2'
+  - '@typescript/typescript-linux-mips64el@7.1.2'
+  - '@typescript/typescript-linux-ppc64@7.1.2'
+  - '@typescript/typescript-linux-riscv64@7.1.2'
+  - '@typescript/typescript-linux-s390x@7.1.2'
+  - '@typescript/typescript-linux-x64@7.1.2'
+  - '@typescript/typescript-netbsd-arm64@7.1.2'
+  - '@typescript/typescript-netbsd-x64@7.1.2'
+  - '@typescript/typescript-openbsd-arm64@7.1.2'
+  - '@typescript/typescript-openbsd-x64@7.1.2'
+  - '@typescript/typescript-sunos-x64@7.1.2'
+  - '@typescript/typescript-win32-arm64@7.1.2'
+  - '@typescript/typescript-win32-x64@7.1.2'
+  - typescript@7.1.2
+  - '@voidzero-dev/vite-plus-core@8.4.4001'
+  - '@voidzero-dev/vite-plus-darwin-arm64@1.11.1'
+  - '@voidzero-dev/vite-plus-darwin-x64@1.11.1'
+  - '@voidzero-dev/vite-plus-linux-arm64-gnu@1.11.1'
+  - '@voidzero-dev/vite-plus-linux-arm64-musl@1.11.1'
+  - '@voidzero-dev/vite-plus-linux-x64-gnu@1.11.1'
+  - '@voidzero-dev/vite-plus-linux-x64-musl@1.11.1'
+  - '@voidzero-dev/vite-plus-win32-arm64-msvc@1.11.1'
+  - '@voidzero-dev/vite-plus-win32-x64-msvc@1.11.1'
+  - vite-plus@1.11.1
+  - '@oxlint-tsgolint/darwin-arm64@7.1.2000'
+  - '@oxlint-tsgolint/darwin-x64@7.1.2000'
+  - '@oxlint-tsgolint/linux-arm64@7.1.2000'
+  - '@oxlint-tsgolint/linux-x64@7.1.2000'
+  - '@oxlint-tsgolint/win32-arm64@7.1.2000'
+  - '@oxlint-tsgolint/win32-x64@7.1.2000'
+  - oxlint-tsgolint@7.1.2000

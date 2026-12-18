@@ -40,6 +40,7 @@ describe('buildPlainDateFormatter', () => {
   describe('formatter options', () => {
     test('defaults to check', () => {
       const formatter = buildPlainDateFormatter({ locale: 'en-US' });
+
       expect(formatter.resolvedOptions()).toMatchObject({
         locale: 'en-US',
         year: 'numeric',
@@ -50,6 +51,7 @@ describe('buildPlainDateFormatter', () => {
 
     test('accepts a custom locale', () => {
       const formatter = buildPlainDateFormatter({ locale: 'de-DE' });
+
       expect(formatter.resolvedOptions()).toMatchObject({
         locale: 'de-DE',
       });
@@ -57,6 +59,7 @@ describe('buildPlainDateFormatter', () => {
 
     test('accepts custom date format options', () => {
       const formatter = buildPlainDateFormatter({ locale: 'en-US', year: '2-digit', month: 'long', day: 'numeric' });
+
       expect(formatter.resolvedOptions()).toMatchObject({
         locale: 'en-US',
         year: '2-digit',
@@ -70,6 +73,7 @@ describe('buildPlainDateFormatter', () => {
         locale: 'en-US',
         calendar: 'iso8601',
       });
+
       expect(formatter.resolvedOptions()).toMatchObject({
         locale: 'en-US',
         calendar: 'iso8601',
@@ -117,6 +121,7 @@ describe('buildPlainDateFormatter', () => {
       });
 
       const innerFormatter = buildPlainDateFormatter({ locale: 'en-US', calendar: 'iso8601' });
+
       test('formats successfully with calendar passed', () => {
         expect(innerFormatter.format(plainYearMonth)).toBe('2024-06');
       });
@@ -128,6 +133,7 @@ describe('buildPlainDateFormatter', () => {
       });
 
       const innerFormatter = buildPlainDateFormatter({ locale: 'en-US', calendar: 'iso8601' });
+
       test('formats successfully with calendar passed', () => {
         expect(innerFormatter.format(plainMonthDay)).toBe('06-15');
       });
@@ -139,6 +145,7 @@ describe('buildPlainTimeFormatter', () => {
   describe('formatter options', () => {
     test('defaults to check', () => {
       const formatter = buildPlainTimeFormatter({ locale: 'en-US' });
+
       expect(formatter.resolvedOptions()).toMatchObject({
         locale: 'en-US',
         hour: '2-digit',
@@ -149,6 +156,7 @@ describe('buildPlainTimeFormatter', () => {
 
     test('accepts a custom locale', () => {
       const formatter = buildPlainTimeFormatter({ locale: 'de-DE' });
+
       expect(formatter.resolvedOptions()).toMatchObject({
         locale: 'de-DE',
       });
@@ -156,6 +164,7 @@ describe('buildPlainTimeFormatter', () => {
 
     test('accepts custom date format options', () => {
       const formatter = buildPlainTimeFormatter({ locale: 'en-US', hour: 'numeric', minute: '2-digit' });
+
       expect(formatter.resolvedOptions()).toMatchObject({
         locale: 'en-US',
         hour: 'numeric',
@@ -169,6 +178,7 @@ describe('buildPlainTimeFormatter', () => {
         locale: 'en-US',
         calendar: 'iso8601',
       });
+
       expect(formatter.resolvedOptions()).toMatchObject({
         locale: 'en-US',
         calendar: 'iso8601',
@@ -228,6 +238,7 @@ describe('buildDateTimeZoneAwareFormatter', () => {
   describe('formatter options', () => {
     test('defaults to check', () => {
       const formatter = buildDateTimeZoneAwareFormatter({ locale: 'en-US', timeZone: 'UTC' });
+
       expect(formatter.resolvedOptions()).toMatchObject({
         locale: 'en-US',
         year: 'numeric',
@@ -243,6 +254,7 @@ describe('buildDateTimeZoneAwareFormatter', () => {
 
     test('accepts a custom locale', () => {
       const formatter = buildDateTimeZoneAwareFormatter({ locale: 'de-DE', timeZone: 'UTC' });
+
       expect(formatter.resolvedOptions()).toMatchObject({
         locale: 'de-DE',
         timeZone: 'UTC',
@@ -251,6 +263,7 @@ describe('buildDateTimeZoneAwareFormatter', () => {
 
     test('accepts a other zone', () => {
       const formatter = buildDateTimeZoneAwareFormatter({ locale: 'en-US', timeZone: 'America/New_York' });
+
       expect(formatter.resolvedOptions()).toMatchObject({
         locale: 'en-US',
         timeZone: 'America/New_York',
@@ -264,6 +277,7 @@ describe('buildDateTimeZoneAwareFormatter', () => {
         hour: 'numeric',
         timeZone: 'UTC',
       });
+
       expect(formatter.resolvedOptions()).toMatchObject({
         locale: 'en-US',
         timeZoneName: 'long',
@@ -278,6 +292,7 @@ describe('buildDateTimeZoneAwareFormatter', () => {
         calendar: 'iso8601',
         timeZone: 'UTC',
       });
+
       expect(formatter.resolvedOptions()).toMatchObject({
         locale: 'en-US',
         calendar: 'iso8601',
@@ -302,6 +317,7 @@ describe('buildDateTimeZoneAwareFormatter', () => {
       });
 
       const innerFormatter = buildDateTimeZoneAwareFormatter({ locale: 'en-US', timeZone: 'America/New_York' });
+
       test('formats successfully with other zone', () => {
         expect(innerFormatter.format(instant)).toBe('06/15/2024, 06:30:00 AM EDT');
       });
@@ -331,6 +347,7 @@ describe('buildDateTimeZoneAwareFormatter', () => {
       });
 
       const innerFormatter = buildDateTimeZoneAwareFormatter({ locale: 'en-US', timeZone: 'UTC', calendar: 'iso8601' });
+
       test('formats successfully with calendar passed', () => {
         expect(innerFormatter.format(plainYearMonth)).toBe('2024-06');
       });
@@ -342,6 +359,7 @@ describe('buildDateTimeZoneAwareFormatter', () => {
       });
 
       const innerFormatter = buildDateTimeZoneAwareFormatter({ locale: 'en-US', timeZone: 'UTC', calendar: 'iso8601' });
+
       test('formats successfully with calendar passed', () => {
         expect(innerFormatter.format(plainMonthDay)).toBe('06-15');
       });
@@ -353,16 +371,19 @@ describe('formatTemporal', () => {
   describe('temporal.ZonedDateTime', () => {
     test('formats using its own time zone, ignoring the formatter timeZone option', () => {
       const formatter = buildDateTimeZoneAwareFormatter({ locale: 'en-US', timeZone: 'UTC' });
+
       expect(formatTemporal(zonedDateTime, formatter)).toBe('06/15/2024, 10:30:00 AM EDT');
     });
 
     test('formats with a date-only formatter', () => {
       const formatter = buildPlainDateFormatter({ locale: 'en-US' });
+
       expect(formatTemporal(zonedDateTime, formatter)).toBe('06/15/2024');
     });
 
     test('formats with a time-only formatter', () => {
       const formatter = buildPlainTimeFormatter({ locale: 'en-US' });
+
       expect(formatTemporal(zonedDateTime, formatter)).toBe('10:30:00 AM');
     });
   });
@@ -370,6 +391,7 @@ describe('formatTemporal', () => {
   describe('temporal.Instant', () => {
     test('delegates to formatter.format', () => {
       const formatter = buildDateTimeZoneAwareFormatter({ locale: 'en-US', timeZone: 'UTC' });
+
       expect(formatTemporal(instant, formatter)).toBe('06/15/2024, 10:30:00 AM UTC');
     });
   });
@@ -377,6 +399,7 @@ describe('formatTemporal', () => {
   describe('temporal.PlainDateTime', () => {
     test('delegates to formatter.format', () => {
       const formatter = buildPlainDateFormatter({ locale: 'en-US' });
+
       expect(formatTemporal(plainDateTime, formatter)).toBe('06/15/2024');
     });
   });
@@ -384,6 +407,7 @@ describe('formatTemporal', () => {
   describe('temporal.PlainDate', () => {
     test('delegates to formatter.format', () => {
       const formatter = buildPlainDateFormatter({ locale: 'en-US' });
+
       expect(formatTemporal(plainDate, formatter)).toBe('06/15/2024');
     });
   });
@@ -391,6 +415,7 @@ describe('formatTemporal', () => {
   describe('temporal.PlainTime', () => {
     test('delegates to formatter.format', () => {
       const formatter = buildPlainTimeFormatter({ locale: 'en-US' });
+
       expect(formatTemporal(plainTime, formatter)).toBe('10:30:00 AM');
     });
   });
@@ -398,11 +423,13 @@ describe('formatTemporal', () => {
   describe('temporal.PlainYearMonth', () => {
     test('delegates to formatter.format, throwing when the calendar mismatches', () => {
       const formatter = buildPlainDateFormatter({ locale: 'en-US' });
+
       expect(() => formatTemporal(plainYearMonth, formatter)).toThrow(RangeError);
     });
 
     test('delegates to formatter.format, formatting successfully with matching calendar', () => {
       const formatter = buildPlainDateFormatter({ locale: 'en-US', calendar: 'iso8601' });
+
       expect(formatTemporal(plainYearMonth, formatter)).toBe('2024-06');
     });
   });
@@ -410,11 +437,13 @@ describe('formatTemporal', () => {
   describe('temporal.PlainMonthDay', () => {
     test('delegates to formatter.format, throwing when the calendar mismatches', () => {
       const formatter = buildPlainDateFormatter({ locale: 'en-US' });
+
       expect(() => formatTemporal(plainMonthDay, formatter)).toThrow(RangeError);
     });
 
     test('delegates to formatter.format, formatting successfully with matching calendar', () => {
       const formatter = buildPlainDateFormatter({ locale: 'en-US', calendar: 'iso8601' });
+
       expect(formatTemporal(plainMonthDay, formatter)).toBe('06-15');
     });
   });

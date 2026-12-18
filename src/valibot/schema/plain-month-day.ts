@@ -36,7 +36,7 @@ export function plainMonthDay(): PlainMonthDaySchema<undefined>;
  * Creates a schema that validates {@link Temporal.PlainMonthDay} instances. Any other value type
  * produces a {@link PlainMonthDayIssue}.
  *
- * @param message The error message used when validation fails.
+ * @param message - The error message used when validation fails.
  *
  * @returns A schema representing {@link Temporal.PlainMonthDay}.
  */

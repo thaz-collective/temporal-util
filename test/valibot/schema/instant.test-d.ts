@@ -9,6 +9,7 @@ describe('instant', () => {
   describe('should return schema object', () => {
     test('with undefined message', () => {
       type Schema = InstantSchema<undefined>;
+
       expectTypeOf(instant()).toEqualTypeOf<Schema>();
       expectTypeOf(instant(undefined)).toEqualTypeOf<Schema>();
     });

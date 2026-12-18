@@ -36,7 +36,7 @@ export function instant(): InstantSchema<undefined>;
  * Creates a schema that validates {@link Temporal.Instant} instances. Any other value type
  * produces an {@link InstantIssue}.
  *
- * @param message The error message used when validation fails.
+ * @param message - The error message used when validation fails.
  *
  * @returns A schema representing {@link Temporal.Instant}.
  */

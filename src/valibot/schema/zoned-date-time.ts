@@ -36,7 +36,7 @@ export function zonedDateTime(): ZonedDateTimeSchema<undefined>;
  * Creates a schema that validates {@link Temporal.ZonedDateTime} instances. Any other value type
  * produces a {@link ZonedDateTimeIssue}.
  *
- * @param message The error message used when validation fails.
+ * @param message - The error message used when validation fails.
  *
  * @returns A schema representing {@link Temporal.ZonedDateTime}.
  */

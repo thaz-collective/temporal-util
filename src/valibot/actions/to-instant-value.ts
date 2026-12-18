@@ -52,7 +52,7 @@ export function toInstant<TInput>(): ToInstantAction<TInput, undefined>;
  *
  * All other input types produce a validation issue.
  *
- * @param message The error message used when conversion fails.
+ * @param message - The error message used when conversion fails.
  *
  * @returns A transformation action where value represents {@link Temporal.Instant}.
  */

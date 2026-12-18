@@ -21,6 +21,7 @@ describe('plainYearMonth', () => {
 
     test('with undefined message', () => {
       const schema: PlainYearMonthSchema<undefined> = { ...baseSchema, message: undefined };
+
       expect(plainYearMonth()).toStrictEqual(schema);
       expect(plainYearMonth(undefined)).toStrictEqual(schema);
     });
@@ -34,6 +35,7 @@ describe('plainYearMonth', () => {
 
     test('with function message', () => {
       const message = () => 'message';
+
       expect(plainYearMonth(message)).toStrictEqual({
         ...baseSchema,
         message,
@@ -46,16 +48,19 @@ describe('plainYearMonth', () => {
 
     test('for a plain year-month', () => {
       const value = Temporal.PlainYearMonth.from('2024-01');
+
       expect(schema['~run']({ value }, {})).toStrictEqual({ typed: true, value });
     });
 
     test('for a mid-year year-month', () => {
       const value = Temporal.PlainYearMonth.from('2024-06');
+
       expect(schema['~run']({ value }, {})).toStrictEqual({ typed: true, value });
     });
 
     test('for a year-end year-month', () => {
       const value = Temporal.PlainYearMonth.from('2024-12');
+
       expect(schema['~run']({ value }, {})).toStrictEqual({ typed: true, value });
     });
   });
@@ -125,6 +130,7 @@ describe('plainYearMonth', () => {
 
     test('for Temporal.Duration', () => {
       const value = Temporal.Duration.from({ hours: 1 });
+
       expect(schema['~run']({ value }, {})).toStrictEqual({
         typed: false,
         value,
@@ -134,6 +140,7 @@ describe('plainYearMonth', () => {
 
     test('for Temporal.ZonedDateTime', () => {
       const value = Temporal.ZonedDateTime.from('2024-01-01T00:00:00+00:00[UTC]');
+
       expect(schema['~run']({ value }, {})).toStrictEqual({
         typed: false,
         value,
@@ -143,6 +150,7 @@ describe('plainYearMonth', () => {
 
     test('for Temporal.Instant', () => {
       const value = Temporal.Instant.fromEpochMilliseconds(0);
+
       expect(schema['~run']({ value }, {})).toStrictEqual({
         typed: false,
         value,
@@ -152,6 +160,7 @@ describe('plainYearMonth', () => {
 
     test('for Temporal.PlainDateTime', () => {
       const value = Temporal.PlainDateTime.from('2024-01-01T10:00:00');
+
       expect(schema['~run']({ value }, {})).toStrictEqual({
         typed: false,
         value,
@@ -161,6 +170,7 @@ describe('plainYearMonth', () => {
 
     test('for Temporal.PlainDate', () => {
       const value = Temporal.PlainDate.from('2024-01-01');
+
       expect(schema['~run']({ value }, {})).toStrictEqual({
         typed: false,
         value,
@@ -170,6 +180,7 @@ describe('plainYearMonth', () => {
 
     test('for Temporal.PlainTime', () => {
       const value = Temporal.PlainTime.from('12:00:00');
+
       expect(schema['~run']({ value }, {})).toStrictEqual({
         typed: false,
         value,
@@ -179,6 +190,7 @@ describe('plainYearMonth', () => {
 
     test('for Temporal.PlainMonthDay', () => {
       const value = Temporal.PlainMonthDay.from('01-01');
+
       expect(schema['~run']({ value }, {})).toStrictEqual({
         typed: false,
         value,

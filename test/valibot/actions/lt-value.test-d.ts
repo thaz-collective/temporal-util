@@ -12,6 +12,7 @@ describe('temporalLTValue', () => {
 
     test('with undefined message', () => {
       type Action = TemporalLTValueAction<TemporalValueInput, Temporal.PlainDate, undefined>;
+
       expectTypeOf(temporalLTValue(requirement)).toEqualTypeOf<Action>();
     });
 

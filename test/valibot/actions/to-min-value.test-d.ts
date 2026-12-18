@@ -11,6 +11,7 @@ describe('temporalToMinValue', () => {
     test('with a Temporal.PlainDate requirement', () => {
       const requirement = Temporal.PlainDate.from('2024-06-01');
       type Action = TemporalToMinValueAction<TemporalValueInput, Temporal.PlainDate>;
+
       expectTypeOf(temporalToMinValue(requirement)).toEqualTypeOf<Action>();
     });
   });

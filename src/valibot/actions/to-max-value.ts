@@ -17,7 +17,7 @@ export interface TemporalToMaxValueAction<
 /**
  * Creates a temporal to max value transformation action.
  *
- * @param requirement The maximum value.
+ * @param requirement - The maximum value.
  *
  * @returns A to max value action.
  */

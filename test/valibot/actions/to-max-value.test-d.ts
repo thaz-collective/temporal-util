@@ -11,6 +11,7 @@ describe('temporalToMaxValue', () => {
     test('with a Temporal.PlainDate requirement', () => {
       const requirement = Temporal.PlainDate.from('2024-06-01');
       type Action = TemporalToMaxValueAction<TemporalValueInput, Temporal.PlainDate>;
+
       expectTypeOf(temporalToMaxValue(requirement)).toEqualTypeOf<Action>();
     });
   });

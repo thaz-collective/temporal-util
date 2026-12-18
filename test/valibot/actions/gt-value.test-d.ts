@@ -12,6 +12,7 @@ describe('temporalGTValue', () => {
 
     test('with undefined message', () => {
       type Action = TemporalGTValueAction<TemporalValueInput, Temporal.PlainDate, undefined>;
+
       expectTypeOf(temporalGTValue(requirement)).toEqualTypeOf<Action>();
     });
 

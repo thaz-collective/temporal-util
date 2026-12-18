@@ -36,7 +36,7 @@ export function duration(): DurationSchema<undefined>;
  * Creates a schema that validates {@link Temporal.Duration} instances. Any other value type
  * produces a {@link DurationIssue}.
  *
- * @param message The error message used when validation fails.
+ * @param message - The error message used when validation fails.
  *
  * @returns A schema representing {@link Temporal.Duration}.
  */

@@ -34,7 +34,7 @@ export interface TemporalLTValueAction<
 /**
  * Creates a temporal less than value validation action.
  *
- * @param requirement The less than value.
+ * @param requirement - The less than value.
  *
  * @returns A less than value action.
  */
@@ -45,8 +45,8 @@ export function temporalLTValue<TInput extends TemporalValueInput, const TRequir
 /**
  * Creates a temporal less than value validation action.
  *
- * @param requirement The less than value.
- * @param message The error message.
+ * @param requirement - The less than value.
+ * @param message - The error message.
  *
  * @returns A less than value action.
  */

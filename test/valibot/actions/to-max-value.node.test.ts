@@ -24,16 +24,19 @@ describe('zonedDateTime', () => {
 
   test('should return value unchanged for value equal to requirement', () => {
     const value = Temporal.ZonedDateTime.from('2024-06-01T12:00:00+00:00[UTC]');
+
     expect(zdtAction['~run']({ typed: true, value }, {})).toStrictEqual({ typed: true, value });
   });
 
   test('should return value unchanged for value before requirement', () => {
     const value = Temporal.ZonedDateTime.from('2024-01-01T00:00:00+00:00[UTC]');
+
     expect(zdtAction['~run']({ typed: true, value }, {})).toStrictEqual({ typed: true, value });
   });
 
   test('should clamp value to requirement for value after requirement', () => {
     const value = Temporal.ZonedDateTime.from('2024-12-01T00:00:00+00:00[UTC]');
+
     expect(zdtAction['~run']({ typed: true, value }, {})).toStrictEqual({ typed: true, value: req });
   });
 });
@@ -44,16 +47,19 @@ describe('instant', () => {
 
   test('should return value unchanged for value equal to requirement', () => {
     const value = Temporal.Instant.fromEpochMilliseconds(1_000_000);
+
     expect(instantAction['~run']({ typed: true, value }, {})).toStrictEqual({ typed: true, value });
   });
 
   test('should return value unchanged for value before requirement', () => {
     const value = Temporal.Instant.fromEpochMilliseconds(500_000);
+
     expect(instantAction['~run']({ typed: true, value }, {})).toStrictEqual({ typed: true, value });
   });
 
   test('should clamp value to requirement for value after requirement', () => {
     const value = Temporal.Instant.fromEpochMilliseconds(2_000_000);
+
     expect(instantAction['~run']({ typed: true, value }, {})).toStrictEqual({ typed: true, value: req });
   });
 });
@@ -64,16 +70,19 @@ describe('plainDateTime', () => {
 
   test('should return value unchanged for value equal to requirement', () => {
     const value = Temporal.PlainDateTime.from('2024-06-01T12:00:00');
+
     expect(dtAction['~run']({ typed: true, value }, {})).toStrictEqual({ typed: true, value });
   });
 
   test('should return value unchanged for value before requirement', () => {
     const value = Temporal.PlainDateTime.from('2024-01-01T00:00:00');
+
     expect(dtAction['~run']({ typed: true, value }, {})).toStrictEqual({ typed: true, value });
   });
 
   test('should clamp value to requirement for value after requirement', () => {
     const value = Temporal.PlainDateTime.from('2024-12-01T00:00:00');
+
     expect(dtAction['~run']({ typed: true, value }, {})).toStrictEqual({ typed: true, value: req });
   });
 });
@@ -84,16 +93,19 @@ describe('plainDate', () => {
 
   test('should return value unchanged for value equal to requirement', () => {
     const value = Temporal.PlainDate.from('2024-06-01');
+
     expect(dateAction['~run']({ typed: true, value }, {})).toStrictEqual({ typed: true, value });
   });
 
   test('should return value unchanged for value before requirement', () => {
     const value = Temporal.PlainDate.from('2024-01-01');
+
     expect(dateAction['~run']({ typed: true, value }, {})).toStrictEqual({ typed: true, value });
   });
 
   test('should clamp value to requirement for value after requirement', () => {
     const value = Temporal.PlainDate.from('2024-12-12');
+
     expect(dateAction['~run']({ typed: true, value }, {})).toStrictEqual({ typed: true, value: requirement });
   });
 });
@@ -104,16 +116,19 @@ describe('plainTime', () => {
 
   test('should return value unchanged for value equal to requirement', () => {
     const value = Temporal.PlainTime.from('12:00:00');
+
     expect(timeAction['~run']({ typed: true, value }, {})).toStrictEqual({ typed: true, value });
   });
 
   test('should return value unchanged for value before requirement', () => {
     const value = Temporal.PlainTime.from('08:00:00');
+
     expect(timeAction['~run']({ typed: true, value }, {})).toStrictEqual({ typed: true, value });
   });
 
   test('should clamp value to requirement for value after requirement', () => {
     const value = Temporal.PlainTime.from('18:00:00');
+
     expect(timeAction['~run']({ typed: true, value }, {})).toStrictEqual({ typed: true, value: req });
   });
 });

@@ -34,7 +34,7 @@ export interface TemporalValueAction<
 /**
  * Creates a temporal value validation action.
  *
- * @param requirement The required value.
+ * @param requirement - The required value.
  *
  * @returns A value action.
  */
@@ -45,8 +45,8 @@ export function temporalValue<TInput extends TemporalValueInput, const TRequirem
 /**
  * Creates a temporal value validation action.
  *
- * @param requirement The required value.
- * @param message The error message.
+ * @param requirement - The required value.
+ * @param message - The error message.
  *
  * @returns A value action.
  */

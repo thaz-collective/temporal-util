@@ -34,7 +34,7 @@ export interface TemporalMinValueAction<
 /**
  * Creates a temporal min value validation action.
  *
- * @param requirement The minimum value.
+ * @param requirement - The minimum value.
  *
  * @returns A min value action.
  */
@@ -45,8 +45,8 @@ export function temporalMinValue<TInput extends TemporalValueInput, const TRequi
 /**
  * Creates a temporal min value validation action.
  *
- * @param requirement The minimum value.
- * @param message The error message.
+ * @param requirement - The minimum value.
+ * @param message - The error message.
  *
  * @returns A min value action.
  */

@@ -9,6 +9,7 @@ describe('zonedDateTime', () => {
   describe('should return schema object', () => {
     test('with undefined message', () => {
       type Schema = ZonedDateTimeSchema<undefined>;
+
       expectTypeOf(zonedDateTime()).toEqualTypeOf<Schema>();
       expectTypeOf(zonedDateTime(undefined)).toEqualTypeOf<Schema>();
     });

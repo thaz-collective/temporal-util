@@ -9,6 +9,7 @@ describe('plainDateTime', () => {
   describe('should return schema object', () => {
     test('with undefined message', () => {
       type Schema = PlainDateTimeSchema<undefined>;
+
       expectTypeOf(plainDateTime()).toEqualTypeOf<Schema>();
       expectTypeOf(plainDateTime(undefined)).toEqualTypeOf<Schema>();
     });

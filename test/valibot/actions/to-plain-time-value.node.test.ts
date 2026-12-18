@@ -29,6 +29,7 @@ describe('toPlainTime', () => {
 
     test('with function message', () => {
       const message = () => 'message';
+
       expect(toPlainTime(message)).toStrictEqual({
         kind: 'transformation',
         type: 'to_plain_time',
@@ -45,6 +46,7 @@ describe('toPlainTime', () => {
 
     test('converts a ZonedDateTime ISO string', () => {
       const value = '2024-01-01T10:30:00+00:00[UTC]';
+
       expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
         typed: true,
         value: Temporal.ZonedDateTime.from(value).toPlainTime(),
@@ -53,6 +55,7 @@ describe('toPlainTime', () => {
 
     test('converts a ZonedDateTime string with named timezone', () => {
       const value = '2024-06-15T12:00:00-05:00[America/Chicago]';
+
       expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
         typed: true,
         value: Temporal.ZonedDateTime.from(value).toPlainTime(),
@@ -61,6 +64,7 @@ describe('toPlainTime', () => {
 
     test('converts a PlainDateTime ISO string', () => {
       const value = '2024-01-01T14:45:30';
+
       expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
         typed: true,
         value: Temporal.PlainDateTime.from(value).toPlainTime(),
@@ -69,6 +73,7 @@ describe('toPlainTime', () => {
 
     test('converts a PlainDateTime string with sub-seconds', () => {
       const value = '2024-01-01T00:00:00.123';
+
       expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
         typed: true,
         value: Temporal.PlainDateTime.from(value).toPlainTime(),
@@ -77,6 +82,7 @@ describe('toPlainTime', () => {
 
     test('converts a PlainTime ISO string', () => {
       const value = '10:30:00';
+
       expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
         typed: true,
         value: Temporal.PlainTime.from(value),
@@ -85,6 +91,7 @@ describe('toPlainTime', () => {
 
     test('converts a Temporal.ZonedDateTime', () => {
       const zdt = Temporal.ZonedDateTime.from('2024-01-15T09:15:00-05:00[America/New_York]');
+
       expect(action['~run']({ typed: true, value: zdt }, {})).toStrictEqual({
         typed: true,
         value: zdt.toPlainTime(),
@@ -93,6 +100,7 @@ describe('toPlainTime', () => {
 
     test('converts a Temporal.PlainDateTime', () => {
       const pdt = Temporal.PlainDateTime.from('2024-03-20T09:15:00');
+
       expect(action['~run']({ typed: true, value: pdt }, {})).toStrictEqual({
         typed: true,
         value: pdt.toPlainTime(),
@@ -101,6 +109,7 @@ describe('toPlainTime', () => {
 
     test('passes through an existing Temporal.PlainTime', () => {
       const value = Temporal.PlainTime.from('10:30:00');
+
       expect(action['~run']({ typed: true, value }, {})).toStrictEqual({ typed: true, value });
     });
   });
@@ -138,6 +147,7 @@ describe('toPlainTime', () => {
 
     test('for plain objects', () => {
       const value = {};
+
       expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
         typed: false,
         value,
@@ -155,6 +165,7 @@ describe('toPlainTime', () => {
 
     test('for numbers', () => {
       const value = 0;
+
       expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
         typed: false,
         value,
@@ -164,6 +175,7 @@ describe('toPlainTime', () => {
 
     test('for invalid strings', () => {
       const value = 'not-a-time';
+
       expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
         typed: false,
         value,
@@ -173,6 +185,7 @@ describe('toPlainTime', () => {
 
     test('for instant strings (Z designator not supported)', () => {
       const value = '2024-06-01T12:00:00Z';
+
       expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
         typed: false,
         value,
@@ -182,6 +195,7 @@ describe('toPlainTime', () => {
 
     test('for invalid date-like strings', () => {
       const value = '2024-99-99';
+
       expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
         typed: false,
         value,
@@ -191,6 +205,7 @@ describe('toPlainTime', () => {
 
     test('for plain date strings (time is missing)', () => {
       const value = '2024-06-01';
+
       expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
         typed: false,
         value,
@@ -200,6 +215,7 @@ describe('toPlainTime', () => {
 
     test('for Temporal.Instant', () => {
       const value = Temporal.Instant.fromEpochMilliseconds(0);
+
       expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
         typed: false,
         value,
@@ -209,6 +225,7 @@ describe('toPlainTime', () => {
 
     test('for Temporal.PlainDate', () => {
       const value = Temporal.PlainDate.from('2024-01-01');
+
       expect(action['~run']({ typed: true, value }, {})).toStrictEqual({
         typed: false,
         value,

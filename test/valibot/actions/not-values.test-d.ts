@@ -12,6 +12,7 @@ describe('temporalNotValues', () => {
 
     test('with undefined message', () => {
       type Action = TemporalNotValuesAction<TemporalValueInput, typeof requirement, undefined>;
+
       expectTypeOf(temporalNotValues(requirement)).toEqualTypeOf<Action>();
     });
 

@@ -36,7 +36,7 @@ export function plainDate(): PlainDateSchema<undefined>;
  * Creates a schema that validates {@link Temporal.PlainDate} instances. Any other value type
  * produces a {@link PlainDateIssue}.
  *
- * @param message The error message used when validation fails.
+ * @param message - The error message used when validation fails.
  *
  * @returns A schema representing {@link Temporal.PlainDate}.
  */

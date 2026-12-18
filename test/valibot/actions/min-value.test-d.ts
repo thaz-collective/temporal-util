@@ -12,6 +12,7 @@ describe('temporalMinValue', () => {
 
     test('with undefined message', () => {
       type Action = TemporalMinValueAction<TemporalValueInput, Temporal.PlainDate, undefined>;
+
       expectTypeOf(temporalMinValue(requirement)).toEqualTypeOf<Action>();
     });
 

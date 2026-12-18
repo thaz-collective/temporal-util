@@ -34,7 +34,7 @@ export interface TemporalMaxValueAction<
 /**
  * Creates a temporal max value validation action.
  *
- * @param requirement The maximum value.
+ * @param requirement - The maximum value.
  *
  * @returns A max value action.
  */
@@ -45,8 +45,8 @@ export function temporalMaxValue<TInput extends TemporalValueInput, const TRequi
 /**
  * Creates a temporal max value validation action.
  *
- * @param requirement The maximum value.
- * @param message The error message.
+ * @param requirement - The maximum value.
+ * @param message - The error message.
  *
  * @returns A max value action.
  */

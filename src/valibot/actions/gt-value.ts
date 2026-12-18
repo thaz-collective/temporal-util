@@ -34,7 +34,7 @@ export interface TemporalGTValueAction<
 /**
  * Creates a temporal greater than value validation action.
  *
- * @param requirement The greater than value.
+ * @param requirement - The greater than value.
  *
  * @returns A greater than value action.
  */
@@ -45,8 +45,8 @@ export function temporalGTValue<TInput extends TemporalValueInput, const TRequir
 /**
  * Creates a temporal greater than value validation action.
  *
- * @param requirement The greater than value.
- * @param message The error message.
+ * @param requirement - The greater than value.
+ * @param message - The error message.
  *
  * @returns A greater than value action.
  */

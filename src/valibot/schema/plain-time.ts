@@ -36,7 +36,7 @@ export function plainTime(): PlainTimeSchema<undefined>;
  * Creates a schema that validates {@link Temporal.PlainTime} instances. Any other value type
  * produces a {@link PlainTimeIssue}.
  *
- * @param message The error message used when validation fails.
+ * @param message - The error message used when validation fails.
  *
  * @returns A schema representing {@link Temporal.PlainTime}.
  */

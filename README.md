@@ -88,8 +88,9 @@ Type-only schemas that accept a single `Temporal` instance and issue otherwise -
 validate that the input is already the correct `Temporal` type.
 
 ```ts
-import * as v from 'valibot';
 import * as t from '@thaz/temporal-util/valibot';
+
+import * as v from 'valibot';
 
 const schema = v.object({
   startDate: t.plainDate('startDate must be a Temporal.PlainDate'),
@@ -114,8 +115,9 @@ const schema = v.object({
 Convert other input types into a `Temporal` value, adding an issue when the conversion fails.
 
 ```ts
-import * as v from 'valibot';
 import * as t from '@thaz/temporal-util/valibot';
+
+import * as v from 'valibot';
 
 const schema = v.pipe(v.unknown(), t.toInstant('Unable to parse an Instant from this value'));
 
@@ -141,8 +143,9 @@ Comparison actions for the five `Temporal` value types (`ZonedDateTime`, `Instan
 comparison fails.
 
 ```ts
-import * as v from 'valibot';
 import * as t from '@thaz/temporal-util/valibot';
+
+import * as v from 'valibot';
 
 const schema = v.pipe(
   t.plainDate(),
@@ -174,8 +177,9 @@ Unlike `temporalMinValue`/`temporalMaxValue`, these never fail validation - they
 `requirement`.
 
 ```ts
-import * as v from 'valibot';
 import * as t from '@thaz/temporal-util/valibot';
+
+import * as v from 'valibot';
 
 const schema = v.pipe(
   t.plainDate(),

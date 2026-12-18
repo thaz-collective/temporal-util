@@ -12,6 +12,7 @@ describe('temporalMaxValue', () => {
 
     test('with undefined message', () => {
       type Action = TemporalMaxValueAction<TemporalValueInput, Temporal.PlainDate, undefined>;
+
       expectTypeOf(temporalMaxValue(requirement)).toEqualTypeOf<Action>();
     });
 

@@ -21,6 +21,7 @@ describe('plainDate', () => {
 
     test('with undefined message', () => {
       const schema: PlainDateSchema<undefined> = { ...baseSchema, message: undefined };
+
       expect(plainDate()).toStrictEqual(schema);
       expect(plainDate(undefined)).toStrictEqual(schema);
     });
@@ -34,6 +35,7 @@ describe('plainDate', () => {
 
     test('with function message', () => {
       const message = () => 'message';
+
       expect(plainDate(message)).toStrictEqual({
         ...baseSchema,
         message,
@@ -46,16 +48,19 @@ describe('plainDate', () => {
 
     test('for a plain date', () => {
       const value = Temporal.PlainDate.from('2024-01-01');
+
       expect(schema['~run']({ value }, {})).toStrictEqual({ typed: true, value });
     });
 
     test('for a mid-year date', () => {
       const value = Temporal.PlainDate.from('2024-06-15');
+
       expect(schema['~run']({ value }, {})).toStrictEqual({ typed: true, value });
     });
 
     test('for a year-end date', () => {
       const value = Temporal.PlainDate.from('2024-12-31');
+
       expect(schema['~run']({ value }, {})).toStrictEqual({ typed: true, value });
     });
   });
@@ -125,6 +130,7 @@ describe('plainDate', () => {
 
     test('for Temporal.Duration', () => {
       const value = Temporal.Duration.from({ hours: 1 });
+
       expect(schema['~run']({ value }, {})).toStrictEqual({
         typed: false,
         value,
@@ -134,6 +140,7 @@ describe('plainDate', () => {
 
     test('for Temporal.ZonedDateTime', () => {
       const value = Temporal.ZonedDateTime.from('2024-01-01T00:00:00+00:00[UTC]');
+
       expect(schema['~run']({ value }, {})).toStrictEqual({
         typed: false,
         value,
@@ -143,6 +150,7 @@ describe('plainDate', () => {
 
     test('for Temporal.Instant', () => {
       const value = Temporal.Instant.fromEpochMilliseconds(0);
+
       expect(schema['~run']({ value }, {})).toStrictEqual({
         typed: false,
         value,
@@ -152,6 +160,7 @@ describe('plainDate', () => {
 
     test('for Temporal.PlainDateTime', () => {
       const value = Temporal.PlainDateTime.from('2024-01-01T10:00:00');
+
       expect(schema['~run']({ value }, {})).toStrictEqual({
         typed: false,
         value,
@@ -161,6 +170,7 @@ describe('plainDate', () => {
 
     test('for Temporal.PlainTime', () => {
       const value = Temporal.PlainTime.from('12:00:00');
+
       expect(schema['~run']({ value }, {})).toStrictEqual({
         typed: false,
         value,

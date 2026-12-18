@@ -39,7 +39,16 @@
     "tag": "latest"
   },
   "scripts": {
-    "prepack": "vp run build",
+    "build": "vp pack",
+    "test": "vp test",
+    "check": "vp check",
+    "check:fix": "vp check --fix",
+    "format": "vp fmt",
+    "format:check": "vp fmt --check",
+    "lint": "vp lint",
+    "lint:fix": "vp lint --fix",
+    "prepare": "vp config",
+    "prepack": "vpr build",
     "taze": "vpx taze@latest -Ilwr --maturity-period 3",
     "taze:major": "vpx taze@latest major -Ilwr --maturity-period 3",
     "taze:minor": "vpx taze@latest minor -Ilwr --maturity-period 3",
@@ -55,14 +64,11 @@
     "temporal-polyfill": "catalog:",
     "typescript": "catalog:",
     "valibot": "catalog:",
-    "vite": "catalog:",
-    "vite-plugin-externalize-deps": "catalog:",
-    "vite-plus": "catalog:",
-    "vitest": "catalog:"
+    "vite-plus": "catalog:"
   },
   "peerDependencies": {
     "temporal-polyfill": "^1.0.5",
-    "valibot": "^1.5.0"
+    "valibot": "^1.6.0"
   },
   "peerDependenciesMeta": {
     "temporal-polyfill": {
@@ -72,13 +78,13 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.4.1",
+      "version": "12.29.0",
       "onFail": "download"
     },
     "runtime": [
       {
         "name": "node",
-        "version": "24.21.0",
+        "version": "26.15.0",
         "onFail": "warn"
       }
     ]

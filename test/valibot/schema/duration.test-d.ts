@@ -9,6 +9,7 @@ describe('duration', () => {
   describe('should return schema object', () => {
     test('with undefined message', () => {
       type Schema = DurationSchema<undefined>;
+
       expectTypeOf(duration()).toEqualTypeOf<Schema>();
       expectTypeOf(duration(undefined)).toEqualTypeOf<Schema>();
     });

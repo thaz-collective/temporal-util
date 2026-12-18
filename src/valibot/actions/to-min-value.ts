@@ -17,7 +17,7 @@ export interface TemporalToMinValueAction<
 /**
  * Creates a temporal to min value transformation action.
  *
- * @param requirement The minimum value.
+ * @param requirement - The minimum value.
  *
  * @returns A to min value action.
  */

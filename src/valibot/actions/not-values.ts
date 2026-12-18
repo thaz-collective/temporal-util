@@ -34,7 +34,7 @@ export interface TemporalNotValuesAction<
 /**
  * Creates a temporal not values validation action.
  *
- * @param requirement The not required values.
+ * @param requirement - The not required values.
  *
  * @returns A not values action.
  */
@@ -45,8 +45,8 @@ export function temporalNotValues<TInput extends TemporalValueInput, const TRequ
 /**
  * Creates a temporal not values validation action.
  *
- * @param requirement The not required values.
- * @param message The error message.
+ * @param requirement - The not required values.
+ * @param message - The error message.
  *
  * @returns A not values action.
  */
