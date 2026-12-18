@@ -1,6 +1,6 @@
 {
   "name": "@thaz/temporal-util",
-  "version": "1.0.0-rc.4",
+  "version": "1.0.0-rc.5",
   "description": "Valibot schemas and actions for validating, comparing, and transforming Temporal values",
   "keywords": [
     "date",
